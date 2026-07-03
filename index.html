@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>City Builder 0703</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Centralized error handling for external resources
+    function handleError(message) {
+      const loadingEl = document.getElementById('loading');
+      if (loadingEl) {
+        loadingEl.textContent = 'Error: ' + message;
+        loadingEl.style.color = 'red';
+      }
+    }
+
+    // Load an external script with onerror handling
+    function loadExternalScript(src) {
+      const script = document.createElement('script');
+      script.src = src;
+      script.async = true;
+      script.onload = () => {
+        // script loaded successfully – no action needed
+      };
+      script.onerror = () => {
+        handleError('Failed to load external script: ' + src);
+      };
+      document.head.appendChild(script);
+    }
+
+    // When the DOM is ready, hide the loading indicator if everything else succeeded
+    document.addEventListener('DOMContentLoaded', () => {
+      const loadingEl = document.getElementById('loading');
+      if (loadingEl && loadingEl.textContent.startsWith('Loading')) {
+        loadingEl.style.display = 'none';
+      }
+    });
+  </script>
+</head>
+<body>
+  <div id="loading">Loading…</div>
+  <header>
+    <h1>City Builder 0703</h1>
+    <nav>
+      <a href="simulation.html">Start Simulation</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Welcome</h2>
+      <p>Build and manage your own city in a dynamic simulation. Explore resources, plan infrastructure, and watch your metropolis grow.</p>
+      <button id="learn-more">Learn More</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 City Builder Team</p>
+  </footer>
+
+  <!-- Local application script with error handling -->
+  <script src="app.js" onerror="handleError('Failed to load app.js')"></script>
+
+  <!-- Example of loading an optional external library with robust error handling -->
+  <script>
+    loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js');
+  </script>
+
+  <!-- Load a Google Font with graceful fallback -->
+  <script>
+    const fontLink = document.createElement('link');
+    fontLink.rel = 'stylesheet';
+    fontLink.href = 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap';
+    fontLink.onload = () => {
+      document.body.style.fontFamily = '"Roboto", sans-serif';
+    };
+    fontLink.onerror = () => {
+      handleError('Failed to load Google Font');
+    };
+    document.head.appendChild(fontLink);
+  </script>
+</body>
+</html>
