@@ -1,0 +1,248 @@
+/* ────────────────────────────────────────────────────────────────
+   Reset & Base Styles
+   ──────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+body {
+  font-family: 'Segoe UI', Tahoma, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  background: #f0f4f8;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ────────────────────────────────────────────────────────────────
+   Layout – Header, Nav, Main, Footer
+   ──────────────────────────────────────────────────────────────── */
+header {
+  background: #2c3e50;
+  color: #ecf0f1;
+  padding: 1rem 2rem;
+  text-align: center;
+}
+header h1 {
+  font-size: 2rem;
+  margin: 0;
+}
+nav {
+  background: #34495e;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+nav a {
+  color: #ecf0f1;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+}
+nav a:hover,
+nav a.active {
+  background: #1abc9c;
+}
+main {
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ────────────────────────────────────────────────────────────────
+   City Grid (used on simulation.html)
+   ──────────────────────────────────────────────────────────────── */
+.city-grid {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 2px;
+  background: #bdc3c7;
+  border: 2px solid #7f8c8d;
+}
+.tile {
+  position: relative;
+  background: #ecf0f1;
+  width: 100%;
+  padding-top: 100%; /* square */
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.tile:hover {
+  background: #d0d7de;
+}
+.tile.empty { background: #ecf0f1; }
+.tile.residential { background: #27ae60; }
+.tile.commercial  { background: #2980b9; }
+.tile.industrial   { background: #c0392b; }
+.tile.road         { background: #7f8c8d; }
+
+/* Optional overlay on a tile (e.g., building level) */
+.tile::after {
+  content: attr(data-level);
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-size: 0.7rem;
+  color: #fff;
+}
+
+/* ────────────────────────────────────────────────────────────────
+   Control Panel – Sidebar on simulation.html
+   ──────────────────────────────────────────────────────────────── */
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 300px;
+  margin: 0 auto;
+}
+.control-panel h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.control-group label {
+  flex: 1;
+}
+.control-group input[type="range"] {
+  width: 100%;
+}
+button,
+.button {
+  background: #1abc9c;
+  border: none;
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+button:hover,
+.button:hover {
+  background: #16a085;
+}
+
+/* ────────────────────────────────────────────────────────────────
+   Stats Panel (city stats)
+   ──────────────────────────────────────────────────────────────── */
+.stats-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+}
+.stats-panel .stat {
+  background: #fff;
+  border: 1px solid #bdc3c7;
+  border-radius: 4px;
+  padding: 0.5rem;
+  text-align: center;
+}
+.stats-panel .stat .label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #7f8c8d;
+}
+.stats-panel .stat .value {
+  font-size: 1.2rem;
+  margin-top: 0.2rem;
+}
+
+/* ────────────────────────────────────────────────────────────────
+   Loading Overlay
+   ──────────────────────────────────────────────────────────────── */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background: rgba(44, 62, 80, 0.85);
+  color: #ecf0f1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+.loading-screen .spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid #bdc3c7;
+  border-top-color: #1abc9c;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+.loading-screen p {
+  font-size: 1rem;
+}
+
+/* ────────────────────────────────────────────────────────────────
+   Error Message (shown by JS when a resource fails to load)
+   ──────────────────────────────────────────────────────────────── */
+.error-message {
+  padding: 1rem;
+  background: #e74c3c;
+  color: #fff;
+  border-radius: 4px;
+  text-align: center;
+  margin: 1rem;
+}
+
+/* ────────────────────────────────────────────────────────────────
+   Keyframes
+   ──────────────────────────────────────────────────────────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ────────────────────────────────────────────────────────────────
+   Responsive Adjustments
+   ──────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  header h1 { font-size: 1.6rem; }
+  nav { flex-wrap: wrap; }
+  main { padding: 1rem; }
+  .city-grid { max-width: 100%; }
+}
+@media (max-width: 480px) {
+  .control-panel { max-width: 90%; }
+  .stats-panel { grid-template-columns: 1fr; }
+  button,
+  .button { width: 100%; text-align: center; }
+}
+
+/* ────────────────────────────────────────────────────────────────
+   Dark Mode (optional – respects prefers-color-scheme)
+   ──────────────────────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  body { background: #2c3e50; color: #eaeaea; }
+  header, nav { background: #1a252f; }
+  .city-grid { border-color: #34495e; background: #34495e; }
+  .tile { background: #2c3e50; }
+  .tile.empty { background: #2c3e50; }
+  .tile.residential { background: #2ecc71; }
+  .tile.commercial  { background: #3498db; }
+  .tile.industrial   { background: #e74c3c; }
+  .tile.road         { background: #7f8c8d; }
+  .stats-panel .stat { background: #34495e; border-color: #2c3e50; }
+  .loading-screen { background: rgba(0,0,0,0.85); }
+  .error-message { background: #c0392b; }
+}
