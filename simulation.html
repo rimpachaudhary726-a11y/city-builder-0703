@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>City Builder Simulation</title>
+<link rel="stylesheet" href="style.css" onerror="handleLoadError('Failed to load style.css')">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600&display=swap" rel="stylesheet" onerror="handleLoadError('Failed to load Google Fonts')">
+<script>
+function handleLoadError(message) {
+  var loading = document.getElementById('loading');
+  if (loading) {
+    loading.textContent = message;
+    loading.style.display = 'block';
+  } else {
+    alert(message);
+  }
+}
+function initSimulation() {
+  var loading = document.getElementById('loading');
+  if (loading) loading.style.display = 'none';
+  // Any additional initialization can be placed here.
+}
+</script>
+</head>
+<body>
+<header>
+  <h1>City Builder Simulation</h1>
+</header>
+
+<div id="loading">Loading simulation...</div>
+
+<main>
+  <section id="controls">
+    <button id="runBtn">Run Simulation</button>
+    <button id="pauseBtn">Pause</button>
+    <button id="resetBtn">Reset</button>
+  </section>
+  <canvas id="cityCanvas" width="800" height="600"></canvas>
+</main>
+
+<footer>
+  <p>© 2026 City Builder</p>
+</footer>
+
+<script>
+(function(){
+  // Load external library (Chart.js) with error handling.
+  var external = document.createElement('script');
+  external.src = 'https://cdn.jsdelivr.net/npm/chart.js';
+  external.onload = function(){
+    // After Chart.js loads, load the local app.js.
+    var local = document.createElement('script');
+    local.src = 'app.js';
+    local.onload = initSimulation;
+    local.onerror = function(){ handleLoadError('Failed to load app.js'); };
+    document.body.appendChild(local);
+  };
+  external.onerror = function(){ handleLoadError('Failed to load Chart.js'); };
+  document.body.appendChild(external);
+})();
+</script>
+</body>
+</html>
